@@ -19,8 +19,8 @@
     },
     {
       "id": "P4",
-      "prompt": "In my selected reviewer workspace, use a supported published test case to draft and preview a small Stress Test; after I approve its exact workload, publish it and show its CrossCheck page. If an existing Run is available, read its progress and report; do not start a new Run.",
-      "expected": "Shows the supported case and exact workload, validates and previews before the approved publication, returns the actual CrossCheck page, and reads an existing Run if available without starting one or inventing results."
+      "prompt": "In my selected reviewer workspace, write a draft UAT test for the Vertical Bar website target that checks the home page links to the CrossCheck story, then give me the page where I can run it once.",
+      "expected": "Reads the targets and the contract schema, saves a draft test on that target without publishing it, and returns the test's CrossCheck page for a person to run the draft; it does not start a run or claim a result."
     },
     {
       "id": "P5",
