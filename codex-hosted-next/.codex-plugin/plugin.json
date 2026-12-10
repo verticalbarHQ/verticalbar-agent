@@ -1,6 +1,6 @@
 {
   "name": "verticalbar-agent-hosted-next",
-  "version": "0.16.20",
+  "version": "0.16.21",
   "description": "Grounded CrossCheck and Vertical Bar workflows through the production MCP service.",
   "author": {
     "name": "Vertical Bar",
