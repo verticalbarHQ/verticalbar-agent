@@ -36,10 +36,10 @@ or another identity.
    of that same intent. Changed intent needs a new UUID; never retry an uncertain start with a new id.
 7. Poll snapshots or runs to an observed terminal state; report the actual state and counts.
    Read [run-states.md](references/run-states.md) before recovery actions. Include the Run detail
-   link using the discovered org/workspace slugs and environmentId:
+   URL built from the discovered org/workspace slugs and environmentId:
    `/ORG/WORKSPACE/env/ENVIRONMENT/backups?backupView=activity&rrRun=RUN` for restore, or the saved definition's
    `/ORG/WORKSPACE/sync/DEFINITION` for sync. Use the connected CrossCheck
-   app's base URL. If the identity needed for a link is absent, report that limitation.
+   app's base URL. If the identity needed for that URL is absent, report that limitation.
 
 `cc_manage_shopify_run` supports retry_failed, resume, cancel, recheck, accept_current, and
 close_unresolved. retry_failed/resume/recheck require requestId; recheck and decisions require the

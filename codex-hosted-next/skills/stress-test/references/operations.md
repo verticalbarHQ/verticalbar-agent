@@ -8,7 +8,7 @@ For `production` or `development`, respond with the selected test/revision and e
 start it, and direct the user to **CrossCheck → Stress Tests → the selected test → Run** to select
 the production or development environment and complete the product confirmation themselves. User approval, smoke
 mode and an idempotency key do not override this refusal. If classification is unavailable, resolve
-it without starting. Never invent a Run link for this handoff. Production and development observation and stopping
+it without starting. Never invent a Run URL for this handoff. Production and development observation and stopping
 an existing Run remain available.
 
 The MCP runtime also rejects production, development, inactive or unverified environments before dispatch.
@@ -24,14 +24,14 @@ call `cc_start_stress_run` with `testRef`, `revisionRef`, `environmentRef`, opti
 Immediately respond in the user's language, for example:
 
 > Smoke run accepted for Sandbox A, revision r3.
-> [Watch the run in CrossCheck](<the exact returned runUrl>)
+> Watch the run in CrossCheck: the exact returned runUrl, as a clickable URL
 > It is running asynchronously. The live view shows progress; the final result appears after
 > execution and account-note collection finish.
 
-The link points to the **actual accepted Run**, even while queued. Acceptance is not proof that
+The URL points to the **actual accepted Run**, even while queued. Acceptance is not proof that
 NetSuite execution has begun. An unavailable worker/Workload Plane may delay dispatch; expose the
 returned state and observation time rather than claiming progress. Never wait for the run to finish
-before delivering its link. No detached polling promises: only watch within an explicitly requested,
+before delivering its URL. No detached polling promises: only watch within an explicitly requested,
 active session. A transport timeout needs the same start key, not a fresh key.
 
 ## Find, inspect, explain
@@ -41,18 +41,18 @@ only as needed. If "the running test" matches several Runs, show safe names/refs
 never stop all. A persisted reference from this conversation is preferable to guessing the latest.
 
 `cc_get_stress_run` returns current state, observation timestamp, stop intent, report readiness and
-links. A terminal state describes generation, not final report availability.
-`cc_get_stress_report` defaults to a bounded summary. While pending, show the Run link and exact
-reportState. When available, link `resultUrl` and explain offered/started/completed/failed/dropped/
+URLs. A terminal state describes generation, not final report availability.
+`cc_get_stress_report` defaults to a bounded summary. While pending, show the Run URL and exact
+reportState. When available, give `resultUrl` and explain offered/started/completed/failed/dropped/
 unfinished separately: offered = started + dropped; successful = completed - failed. Created record
 count is a separate measure. Report account observations as final, unobserved, or unavailable.
 Use paged `flows`, `samples`, or `createdRecords` sections only when necessary; follow `nextOffset`
 and retain omitted/total counts. Do not dump large raw evidence into conversation.
 
-## Stop
+## Cancel
 
 For an explicit stop request with one resolved Run, call `cc_cancel_stress_run` immediately using a
-new stop key. Preserve the returned link. Explain "stop requested; in-flight work may still finish."
+new stop key. Preserve the returned URL. Explain "stop requested; in-flight work may still finish."
 For a repeated request reuse its key. A server conflict must be resolved before another effect.
 Read status once if helpful; do not claim the Run stopped until its terminal state confirms it.
 A Run cancelled before submission terminates without a workload or performance report; explain

@@ -21,9 +21,8 @@ does not authorize execution.
 `cc_start_ci_workflow_run` needs a real signed-in human. This is a server guard, not a client check,
 so you cannot work around it and should not try.
 
-When a run is refused for identity, call `whoami` before choosing the recovery path. On an
-installed local surface, use the **`setup`** skill to sign in, then retry. On a hosted remote surface,
-`setup` and `login` do not exist: ask the user to reconnect or reauthorize the MCP connector in the
+When a run is refused for identity, call `whoami` before choosing the recovery path. On the hosted
+remote surface there is no sign-in tool: ask the user to reconnect or reauthorize the MCP connector in the
 host, then retry only after `whoami` reports verified request identity. Do not report
 an identity refusal as a workflow problem.
 

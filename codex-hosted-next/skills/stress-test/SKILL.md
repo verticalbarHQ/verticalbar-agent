@@ -1,6 +1,6 @@
 ---
 name: stress-test
-description: Author, revise, preview, publish, run, inspect, and stop CrossCheck Stress Tests against NetSuite. Use for load curves, traffic-volume experiments, Stress Test contracts, smoke/full runs, run progress, results, or cancellation. Agent execution is limited to verified sandbox or release_preview environments; hand production and development execution to the user in CrossCheck. Accepted runs are asynchronous with an immediate Run link. For regression assertions without load use test-suite; for writing application unit tests use neither.
+description: Author, revise, preview, publish, run, inspect, and stop CrossCheck Stress Tests against NetSuite. Use for load curves, traffic-volume experiments, Stress Test contracts, smoke/full runs, run progress, results, or cancellation. Agent execution is limited to verified sandbox or release_preview environments; hand production and development execution to the user in CrossCheck. Accepted runs are asynchronous with an immediate Run URL. For regression assertions without load use test-suite; for writing application unit tests use neither.
 ---
 
 # Stress Test — from workload intent to a live Run
@@ -17,7 +17,7 @@ real NetSuite records too; neither mode cleans them up.
 | Publish | Read the exact revision, review its digest and effect, publish |
 | Run | [Operations](references/operations.md): verify sandbox/release_preview; hand production and development to the user in CrossCheck, otherwise review and start asynchronously |
 | Progress or results | List runs if needed, then read status or bounded report; no mutation approval |
-| Stop | Resolve one exact Run, request cancellation; explain acknowledgement versus completed stop |
+| Cancel | Resolve one exact Run, request cancellation; explain acknowledgement versus completed stop |
 
 Resolve `workspaceId` with `cc_list_workspaces` and the target environment with `cc_list_environments`.
 Reuse an unambiguous selection already made in this conversation. Ask only when multiple candidates
@@ -46,7 +46,7 @@ Do not substitute a different environment without the user's selection.
 
 Authoring, validation, preview, publishing, status/report reads and an explicitly requested stop
 remain available for production and development. No Run is created by the handoff, so do not invent a Run URL.
-After the user starts it, resolve the actual Run and return its server-provided link. The MCP runtime
+After the user starts it, resolve the actual Run and return its server-provided URL. The MCP runtime
 independently verifies fresh authorized environment metadata before every start
 and rejects production, development or unverified targets before dispatch. This also applies to Test Suite and
 CI workflow starts. Product UI execution remains available; the skill must not click Run for the user.
@@ -63,15 +63,15 @@ Keep the original idempotency key; an uncertain response never proves that no Ru
 - Preserve unrelated flows, pools, stages and tags when editing. Use the current definition digest
   for updates and the exact reviewed digest for publishing.
 - Show whether variables come from supplied rows, generated values, or verified account reads.
-  Generated business IDs are not verified IDs. Do not put secrets or credentials in data pools.
+  Generated business IDs are not verified IDs. Do not put secrets or passwords in data pools.
 - Generate a unique idempotency key for each new mutation intent and retain it. Reuse it after a
   timeout or uncertain response; never turn a retry into a new run. Changed intent needs a new key.
-- After start acceptance, immediately show the server's **runUrl** as a clickable link and identify
+- After start acceptance, immediately show the server's **runUrl** as a clickable URL and identify
   environment, revision and smoke/full mode. Say "accepted" or the returned state, not "finished".
   End the response without waiting for completion. Poll only if the user asked you to watch; respect
-  `suggestedPollAfterSeconds`, and still send the link before polling.
+  `suggestedPollAfterSeconds`, and still send the URL before polling.
 - Use returned **runUrl/resultUrl** verbatim. Never compose URLs from guessed slugs, internal IDs or
-  the MCP host. If the server supplies no link, say it is unavailable and preserve the Run reference.
+  the MCP host. If the server supplies no URL, say it is unavailable and preserve the Run reference.
 - A terminal Run may still be collecting its final report. Report these states separately. Missing
   account observations are unavailable/unobserved, not zero. There is no performance pass/fail verdict.
 - Do not introduce schedules, automatic stops, thresholds, automatic cleanup, or extra backend

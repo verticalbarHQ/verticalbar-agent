@@ -74,13 +74,12 @@ Draft what you mean in words: "the approval workflow", "the customer credit-limi
 open-orders saved search". Then hand every candidate to **`cc_resolve_test_suite_refs`** with the
 environment, and use **only what comes back `found`**.
 
-```jsonc
-{ "environment": "env_…", "refs": [
-  { "ref": "wf",     "kind": "workflow",    "scriptId": "customworkflow_po_approval" },
-  { "ref": "search", "kind": "savedsearch", "scriptId": "customsearch_open_orders" },
-  { "ref": "field",  "kind": "field",       "recordType": "customer", "fieldId": "creditlimit" }
-] }
-```
+Pass the `environment` and one `refs` entry per candidate, each with your own `ref` label, its `kind`
+and that kind's identifier: `workflow`, `script`, `list`, `role` and `savedsearch` take `scriptId`
+(`customworkflow_po_approval`, `customsearch_open_orders`); `file` takes `path`; `field` takes
+`recordType` and `fieldId` (`customer`, `creditlimit`); `deployment` takes `scriptId` and
+`deploymentId`; `record` takes `recordType` and `internalId`; `bundle` takes `bundleId`; `feature`
+takes `feature`.
 
 `absent` means propose something else or tell the user that thing is not in this environment. It does
 NOT mean "try it and see" — the run would spend a live call to learn what you already know.
@@ -144,7 +143,7 @@ route that does not exist is the exact class of false claim this skill spends it
 You do not start runs. Call **`cc_get_test_suite_run_handoff`** with the suite and, when the user has
 chosen one, the environment ID from `cc_list_environments`. It returns the suite's CrossCheck page, its
 newest revision, the environment's name, type and active state, and the steps: open the page, select
-**Run this suite**, choose that environment, then **Run**. Give the user that link and those steps
+**Run this suite**, choose that environment, then **Run**. Give the user that page and those steps
 as they are. Do not invent a URL, and do not click Run or start the run through another tool, API,
 delegated agent or browser.
 

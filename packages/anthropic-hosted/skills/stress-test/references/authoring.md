@@ -34,7 +34,7 @@
 8. When publishing was requested, re-read the saved revision, check it matches the reviewed
    definition digest, and call `cc_publish_stress_test_revision` with that digest and distinct ready
    and publish keys. It freezes and publishes the revision. Report exact refs, digest and returned
-   lifecycle state. Stop here unless execution was also requested.
+   lifecycle state. Go no further unless execution was also requested.
 
 Archiving applies only to a draft. Read it, explain the target, then use
 `cc_archive_stress_test_draft` under the user's authorization. It does not stop an existing Run.
