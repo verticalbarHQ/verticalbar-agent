@@ -1,7 +1,7 @@
 {
   "name": "verticalbar-agent-hosted",
   "displayName": "Vertical Bar Agent",
-  "version": "0.16.22",
+  "version": "0.16.23",
   "description": "Grounded CrossCheck and Vertical Bar workflows through the production MCP service.",
   "author": {
     "name": "Vertical Bar",
@@ -9,7 +9,6 @@
   },
   "homepage": "https://github.com/verticalbarHQ/verticalbar-agent#readme",
   "privacyPolicyUrl": "https://vertical.bar/privacy",
-  "icon": "./.claude-plugin/icon.png",
   "repository": "https://github.com/verticalbarHQ/verticalbar-agent",
   "keywords": [
     "crosscheck",
