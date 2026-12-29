@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "source": {
     "repository": "verticalbarHQ/crosscheck",
-    "commit": "497c8f8c823ff5ee805f0175cb274780a5f30505"
+    "commit": "2649edd69227303d53ffb56dcb05de97bdb3cc36"
   },
   "pluginVersion": "0.16.31",
   "canonicalSkillDigest": "0c79461b66137bdb13d987a16798c2e9e523c78c66ba4004365eb9573772d13f",
