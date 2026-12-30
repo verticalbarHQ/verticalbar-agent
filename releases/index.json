@@ -2,32 +2,32 @@
   "schemaVersion": 1,
   "source": {
     "repository": "verticalbarHQ/crosscheck",
-    "commit": "f942bb01a995113164be6e10aaf2be6413171225"
+    "commit": "61d6810a1a9e121b59e56b72ae1ed242b4937ce8"
   },
-  "pluginVersion": "0.16.32",
+  "pluginVersion": "0.16.33",
   "canonicalSkillDigest": "0c79461b66137bdb13d987a16798c2e9e523c78c66ba4004365eb9573772d13f",
   "packages": [
     {
       "id": "openai-hosted",
       "pluginName": "verticalbar-agent-hosted",
-      "digest": "5572c56ac387b7deac501514e264bbaad51e76e27983b62bd1876390d56cbfe4",
+      "digest": "aba477297f5dd32a6c6470376d129c5dc8efff5b7b42fb783a2ffe90a7854e4f",
       "files": 19,
       "path": "packages/openai-hosted",
       "archive": {
         "path": "releases/VerticalBarAgent-openai-hosted.zip",
-        "sha256": "d9b0dfacaaa2c3b023043ec54dc4eab263bc8a2e0d367fd3cf2a17f09f5cd67d",
+        "sha256": "ecd6eb9ccac55e308d169b3305756244e13d2fd23c63e1f1fdd91c23cad3453a",
         "size": 146705
       }
     },
     {
       "id": "anthropic-hosted",
       "pluginName": "verticalbar-agent-hosted",
-      "digest": "7c72e97d5a2a17a859534bbbee931561dd2a4e2683b9149241040afbf10bcabc",
+      "digest": "7612d1a07b2933605fc87a76b7fcabc6d36e377363573bbb6137fda687781537",
       "files": 15,
       "path": "packages/anthropic-hosted",
       "archive": {
         "path": "releases/VerticalBarAgent-anthropic-hosted.zip",
-        "sha256": "8d0bb55f692c721ac2225c05ec3279a67b26200fa4c845483f7012c5fb5be65c",
+        "sha256": "2b7ce842203025d4cdd9e3abb33a3382c87eb641980c234a0bf8f5e64f3227af",
         "size": 83476
       }
     }
